@@ -1,0 +1,18 @@
+
+{
+    "tools": [
+        {
+            "id": "ngspice",
+            "name": "Ngspice",
+            "description": "Open-source circuit simulation engine",
+
+            "version_command": ["ngspice", "--version"],
+
+            "package_managers": {
+                "apt": "ngspice",
+                "brew": "ngspice",
+                "winget": null
+            }
+        }
+    ]
+}
