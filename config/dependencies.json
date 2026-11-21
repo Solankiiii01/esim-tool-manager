@@ -1,0 +1,41 @@
+
+{
+    "apt_packages": [
+        "python3-full",
+        "python3-venv",
+        "python3-virtualenv",
+        "python3-pip",
+        "xterm",
+        "xz-utils",
+        "unzip",
+        "rsync",
+        "git",
+        "build-essential",
+        "python3-psutil",
+        "python3-setuptools",
+        "python3-matplotlib",
+        "python3-numpy",
+        "python3-scipy",
+        "make",
+        "autoconf",
+        "g++",
+        "flex",
+        "bison",
+        "patch",
+        "gperf",
+        "zlib1g-dev",
+        "libreadline-dev",
+        "libxaw7",
+        "libxaw7-dev"
+    ],
+    "python_packages": [
+        "watchdog",
+        "sandpiper-saas",
+        "volare",
+        "matplotlib",
+        "numpy",
+        "scipy",
+        "psutil",
+        "PyQt6"
+    ]
+}
