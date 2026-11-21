@@ -1,10 +1,8 @@
-
-
 import json
 
 from modules.os_detector import detect_os
 from modules.package_manager import detect_package_manager
-from modules.version_checker import check_tool
+from modules.version_checker import check_tool, check_ghdl_backend
 from modules.installer import install_tool
 from modules.update_checker import check_for_update
 
@@ -31,18 +29,27 @@ def check_all_tools(tools):
         print(f"Version: {result['version']}")
         print(f"Status: {result['message']}")
 
+        # Perform additional eSim-specific validation for GHDL.
+        if tool["id"] == "ghdl":
+            backend_result = check_ghdl_backend()
+
+            print("GHDL Backend Validation:")
+            print(f"Backend: {backend_result['backend']}")
+            print(f"Usable: {backend_result['usable']}")
+            print(f"Validation: {backend_result['message']}")
+
 
 def install_selected_tool(tools, os_info, package_manager):
     display_tools(tools)
 
     try:
         choice = int(input("\nEnter tool number to install: "))
-        tool = tools[choice - 1]
 
         if choice < 1 or choice > len(tools):
             print("Invalid tool selection.")
             return
 
+        tool = tools[choice - 1]
         result = install_tool(tool, os_info, package_manager)
 
         print("\nInstallation result:")

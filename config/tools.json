@@ -3,14 +3,65 @@
     "tools": [
         {
             "id": "ngspice",
-            "name": "Ngspice",
-            "description": "Open-source circuit simulation engine",
-
+            "name": "Ngspice (Generic)",
+            "description": "Generic open-source circuit simulation engine. Not the complete eSim NGHDL simulator.",
             "version_command": ["ngspice", "--version"],
-
+            "installation_type": "package",
             "package_managers": {
                 "apt": "ngspice",
                 "brew": "ngspice",
+                "winget": null
+            }
+        },
+        {
+            "id": "ghdl",
+            "name": "GHDL",
+            "description": "VHDL simulator. eSim requires the LLVM or GCC backend, not mcode.",
+            "version_command": ["ghdl", "--version"],
+            "installation_type": "package",
+            "required_backend": ["llvm", "gcc"],
+            "package_managers": {
+                "apt": "ghdl-llvm",
+                "brew": null,
+                "winget": null
+            }
+        },
+        {
+            "id": "verilator",
+            "name": "Verilator",
+            "description": "Verilog/SystemVerilog simulator. eSim requires version 5 or newer.",
+            "version_command": ["verilator", "--version"],
+            "installation_type": "package",
+            "minimum_major_version": 5,
+            "package_managers": {
+                "apt": "verilator",
+                "brew": null,
+                "winget": null
+            }
+        },
+        {
+            "id": "kicad",
+            "name": "KiCad",
+            "description": "Electronic design automation software required by eSim.",
+            "version_command": ["kicad-cli", "version"],
+            "installation_type": "package",
+            "minimum_major_version": 9,
+            "package_managers": {
+                "apt": "kicad",
+                "brew": null,
+                "winget": null
+            }
+        },
+        {
+            "id": "iverilog",
+            "name": "Icarus Verilog",
+            "description": "Verilog simulator. eSim d_cosim requires a source build with libvvp.",
+            "version_command": ["iverilog", "-V"],
+            "installation_type": "source",
+            "requires_libvvp": true,
+            "package_managers": {
+                "apt": null,
+                "brew": null,
                 "winget": null
             }
         }
