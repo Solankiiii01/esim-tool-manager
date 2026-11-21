@@ -1,41 +1,143 @@
 
 {
     "apt_packages": [
-        "python3-full",
-        "python3-venv",
-        "python3-virtualenv",
-        "python3-pip",
-        "xterm",
-        "xz-utils",
-        "unzip",
-        "rsync",
-        "git",
-        "build-essential",
-        "python3-psutil",
-        "python3-setuptools",
-        "python3-matplotlib",
-        "python3-numpy",
-        "python3-scipy",
-        "make",
-        "autoconf",
-        "g++",
-        "flex",
-        "bison",
-        "patch",
-        "gperf",
-        "zlib1g-dev",
-        "libreadline-dev",
-        "libxaw7",
-        "libxaw7-dev"
+        {
+            "name": "python3-full",
+            "importance": "required"
+        },
+        {
+            "name": "python3-venv",
+            "importance": "required"
+        },
+        {
+            "name": "python3-virtualenv",
+            "importance": "required"
+        },
+        {
+            "name": "python3-pip",
+            "importance": "required"
+        },
+        {
+            "name": "xterm",
+            "importance": "required"
+        },
+        {
+            "name": "xz-utils",
+            "importance": "required"
+        },
+        {
+            "name": "unzip",
+            "importance": "required"
+        },
+        {
+            "name": "rsync",
+            "importance": "required"
+        },
+        {
+            "name": "git",
+            "importance": "required"
+        },
+        {
+            "name": "build-essential",
+            "importance": "required"
+        },
+        {
+            "name": "python3-psutil",
+            "importance": "required"
+        },
+        {
+            "name": "python3-setuptools",
+            "importance": "required"
+        },
+        {
+            "name": "python3-matplotlib",
+            "importance": "required"
+        },
+        {
+            "name": "python3-numpy",
+            "importance": "required"
+        },
+        {
+            "name": "python3-scipy",
+            "importance": "required"
+        },
+        {
+            "name": "make",
+            "importance": "required"
+        },
+        {
+            "name": "autoconf",
+            "importance": "required"
+        },
+        {
+            "name": "g++",
+            "importance": "required"
+        },
+        {
+            "name": "flex",
+            "importance": "required"
+        },
+        {
+            "name": "bison",
+            "importance": "required"
+        },
+        {
+            "name": "patch",
+            "importance": "required"
+        },
+        {
+            "name": "gperf",
+            "importance": "required"
+        },
+        {
+            "name": "zlib1g-dev",
+            "importance": "required"
+        },
+        {
+            "name": "libreadline-dev",
+            "importance": "required"
+        },
+        {
+            "name": "libxaw7",
+            "importance": "required"
+        },
+        {
+            "name": "libxaw7-dev",
+            "importance": "required"
+        }
     ],
     "python_packages": [
-        "watchdog",
-        "sandpiper-saas",
-        "volare",
-        "matplotlib",
-        "numpy",
-        "scipy",
-        "psutil",
-        "PyQt6"
+        {
+            "name": "watchdog",
+            "importance": "optional"
+        },
+        {
+            "name": "sandpiper-saas",
+            "importance": "optional"
+        },
+        {
+            "name": "volare",
+            "importance": "optional"
+        },
+        {
+            "name": "matplotlib",
+            "importance": "required"
+        },
+        {
+            "name": "numpy",
+            "importance": "required"
+        },
+        {
+            "name": "scipy",
+            "importance": "required"
+        },
+        {
+            "name": "psutil",
+            "importance": "required"
+        },
+        {
+            "name": "PyQt6",
+            "importance": "required"
+        }
     ]
 }
