@@ -30,69 +30,53 @@ def get_tool_status(tool):
 
     if tool_id == "ghdl":
         result = check_ghdl_backend()
+        installed = result.get("installed", False)
+        usable = result.get("usable", False)
 
-        if result["usable"]:
-            status = "Compatible"
-        elif result["installed"]:
-            status = "Incompatible"
-        else:
-            status = "Not installed"
+        status = (
+            "Compatible" if usable
+            else "Incompatible" if installed
+            else "Not installed"
+        )
 
-        return {
-            "installed": result["installed"],
-            "version": result.get("version"),
-            "status": status,
-            "message": result["message"]
-        }
-
-    if tool_id == "iverilog":
+    elif tool_id == "iverilog":
         result = check_iverilog()
+        installed = result.get("installed", False)
+        compatible = result.get("compatible", False)
 
-        if result["compatible"]:
-            status = "Compatible"
-        elif result["installed"]:
-            status = "Incomplete"
-        else:
-            status = "Not installed"
+        status = (
+            "Compatible" if compatible
+            else "Incomplete" if installed
+            else "Not installed"
+        )
 
-        return {
-            "installed": result["installed"],
-            "version": result.get("version"),
-            "status": status,
-            "message": result["message"]
-        }
-
-    if tool_id == "ngspice":
+    elif tool_id == "ngspice":
         result = check_nghdl_simulator()
+        installed = result.get("installed", False)
+        compatible = result.get("compatible", False)
 
-        if result["compatible"]:
-            status = "Compatible"
-        elif result["installed"]:
-            status = "Incomplete"
-        else:
-            status = "Not installed"
+        status = (
+            "Compatible" if compatible
+            else "Incomplete" if installed
+            else "Not installed"
+        )
 
-        return {
-            "installed": result["installed"],
-            "version": result.get("version"),
-            "status": status,
-            "message": result["message"]
-        }
-
-    result = check_tool(tool)
-
-    if not result["installed"]:
-        status = "Not installed"
-    elif result.get("compatible") is False:
-        status = "Incompatible"
     else:
-        status = "Installed"
+        result = check_tool(tool)
+        installed = result.get("installed", False)
+        compatible = result.get("compatible", True)
+
+        status = (
+            "Not installed" if not installed
+            else "Incompatible" if not compatible
+            else "Installed"
+        )
 
     return {
-        "installed": result["installed"],
+        "installed": installed,
         "version": result.get("version"),
         "status": status,
-        "message": result["message"]
+        "message": result.get("message", "No additional information available.")
     }
 
 
